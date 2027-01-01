@@ -1,0 +1,21 @@
+name: commit-diorama
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: chunxubioinfor/commit-diorama@v1
+        with:
+          themes: floating-island,tokyo
+          hemisphere: north
+          night: false
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: commit-diorama
+          publish_branch: diorama
